@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { font-family: sans-serif; padding: 20px; }
+  button {
+    background: #ffcc00; border: none;
+    padding: 14px 24px; font-size: 16px;
+    border-radius: 12px; width: 100%;
+    margin-bottom: 16px;
+  }
+  #out { font-size: 14px; line-height: 2; }
+</style>
+</head>
+<body>
+<button onclick="test()">Тест геолокации</button>
+<button onclick="testLM()" style="background:#4fc3f7;">Тест LocationManager</button>
+<div id="out">Нажми кнопку...</div>
+<script>
+function test() {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var out = document.getElementById('out');
+  out.innerHTML =
+    'TG version: ' + (tg ? tg.version : 'нет') + '<br>' +
+    'LocationManager: ' + (tg && tg.LocationManager ? 'есть' : 'нет') + '<br>' +
+    'requestLocation: ' + (tg && tg.requestLocation ? 'есть' : 'нет') + '<br>' +
+    'navigator.geolocation: ' + (navigator.geolocation ? 'есть' : 'нет') + '<br>' +
+    'protocol: ' + location.protocol + '<br>' +
+    'host: ' + location.host + '<br>';
+
+  if (navigator.geolocation) {
+    out.innerHTML += 'Запрашиваю...';
+    navigator.geolocation.getCurrentPosition(
+      function(p) {
+        out.innerHTML += '<br>OK: ' + p.coords.latitude + ', ' + p.coords.longitude;
+      },
+      function(e) {
+        out.innerHTML += '<br>ОШИБКА код=' + e.code + ' : ' + e.message;
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  } else {
+    out.innerHTML += '<br>geolocation недоступен';
+  }
+}
+
+function testLM() {
+  var tg = window.Telegram.WebApp;
+  var lm = tg.LocationManager;
+  var out = document.getElementById('out');
+
+  if (!lm) {
+    out.innerHTML = 'LocationManager недоступен';
+    return;
+  }
+
+  // Показать все методы и свойства
+  var methods = [];
+  for (var key in lm) {
+    methods.push(key + ': ' + typeof lm[key]);
+  }
+
+  out.innerHTML =
+    'TG version: ' + tg.version + '<br>' +
+    'LM свойства:<br>' + methods.join('<br>');
+
+  // Попробовать init
+  lm.init(function() {
+    out.innerHTML += '<br><br>После init:<br>' +
+      'isInited: ' + lm.isInited + '<br>' +
+      'isAccessGranted: ' + lm.isAccessGranted + '<br>' +
+      'isAccessRequested: ' + lm.isAccessRequested + '<br>' +
+      'isLocationAvailable: ' + lm.isLocationAvailable;
+
+    // Список всех методов после init
+    var methods2 = [];
+    for (var key in lm) {
+      methods2.push(key + ': ' + typeof lm[key]);
+    }
+    out.innerHTML += '<br><br>Методы после init:<br>' +
+      methods2.join('<br>');
+  });
+}
+</script>
+</body>
+</html>

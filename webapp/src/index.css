@@ -1,0 +1,307 @@
+/* ═══════════════════════════════════════════════════════════
+   Design tokens
+═══════════════════════════════════════════════════════════ */
+:root {
+  --bg-primary:    #ffffff;
+  --bg-surface:    #ffffff;
+  --bg-card:       #f5f5f5;
+  --accent:        #FFCC00;
+  --accent-danger: #FF3B30;
+  --success:       #34C759;
+  --text-primary:  #1A1A1A;
+  --text-secondary:#999999;
+  --border:        #F0F0F0;
+  --border-input:  #E0E0E0;
+  --radius:        16px;
+  --shadow-card:   0 2px 12px rgba(0,0,0,0.08);
+  --shadow-panel:  0 -4px 24px rgba(0,0,0,0.10);
+  --shadow-top:    0 2px 16px rgba(0,0,0,0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Reset & base
+═══════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  overscroll-behavior: none;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Interactive elements
+═══════════════════════════════════════════════════════════ */
+button, a, [role="button"] {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GPU acceleration — panels, cards, interactive layers
+═══════════════════════════════════════════════════════════ */
+.panel, .card, .dropdown, .btn, .class-card, .topbar, .driver-card {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Scrollable containers
+═══════════════════════════════════════════════════════════ */
+.scroll-x, .scroll-y {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.scroll-x { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.scroll-y { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar,
+.scroll-y::-webkit-scrollbar { display: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   Leaflet
+═══════════════════════════════════════════════════════════ */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #e8e0d8;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(255,255,255,0.75) !important;
+  color: #999 !important;
+  padding: 1px 4px !important;
+}
+.leaflet-control-attribution a { color: #999 !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   ── Keyframes ──────────────────────────────────────────────
+═══════════════════════════════════════════════════════════ */
+
+/* Panel slide-up from bottom (spring) */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Panel slide-down (dismiss) */
+@keyframes slideDown {
+  from { transform: translateY(0);    opacity: 1; }
+  to   { transform: translateY(100%); opacity: 0; }
+}
+
+/* Card / element fade-in with slight scale */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+
+/* Status dot / await pulse */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* Button press ripple */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0;   }
+}
+
+/* Error card shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-7px); }
+  40%       { transform: translateX(7px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* Price value change — old out up, new in from below */
+@keyframes priceOut {
+  from { transform: translateY(0);     opacity: 1; }
+  to   { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes priceIn {
+  from { transform: translateY(16px);  opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* Spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Driver search pulse rings on map */
+@keyframes searchRing {
+  0%   { transform: translate(-50%,-50%) scale(0.2); opacity: 0.9; }
+  100% { transform: translate(-50%,-50%) scale(1);   opacity: 0;   }
+}
+
+/* Driver location dot pulse */
+@keyframes driverPulse {
+  0%   { transform: translate(-50%,-50%) scale(0.4); opacity: 0.9; }
+  100% { transform: translate(-50%,-50%) scale(1.4); opacity: 0;   }
+}
+
+/* Animated waiting dots */
+@keyframes dot1 { 0%,66%,100% { opacity:0; } 22%,44% { opacity:1; } }
+@keyframes dot2 { 0%,33%,77%,100% { opacity:0; } 44%,66% { opacity:1; } }
+@keyframes dot3 { 0%,55%,100% { opacity:0; } 66%,88% { opacity:1; } }
+
+/* Geo button received pulse */
+@keyframes geoPulse {
+  0%,100% { transform: scale(1);    box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+  50%      { transform: scale(1.12); box-shadow: 0 4px 18px rgba(79,142,247,0.4); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Animation utility classes
+═══════════════════════════════════════════════════════════ */
+.slide-up    { animation: slideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.slide-down  { animation: slideDown 0.24s ease-in both; }
+.fade-in     { animation: fadeIn 0.22s ease-out both; }
+.spin        { animation: spin 0.9s linear infinite; }
+.pulse       { animation: pulse 1.4s ease-in-out infinite; }
+.shake       { animation: shake 0.4s ease-out; }
+.price-in    { animation: priceIn  0.2s ease-out both; }
+.geo-pulse   { animation: geoPulse 0.4s ease-out 3; }
+
+.dot-1 { animation: dot1 1.2s ease-in-out infinite; }
+.dot-2 { animation: dot2 1.2s ease-in-out infinite; }
+.dot-3 { animation: dot3 1.2s ease-in-out infinite; }
+
+/* Panel enter (used on inner content, not outer wrapper) */
+.panel-enter {
+  animation: slideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Driver dot (selfPosition marker)
+═══════════════════════════════════════════════════════════ */
+.driver-dot {
+  position: relative;
+  width: 14px; height: 14px;
+  background: #4f8ef7;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 0 2px #4f8ef7;
+}
+.driver-dot-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid #4f8ef7;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: driverPulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Search pulse rings (on map, point A while pending)
+═══════════════════════════════════════════════════════════ */
+.search-pulse { position: relative; width: 0; height: 0; }
+.search-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #FFCC00;
+  transform: translate(-50%,-50%) scale(0);
+  animation: searchRing 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.search-ring.r1 { width: 60px;  height: 60px;  animation-delay: 0s;   }
+.search-ring.r2 { width: 100px; height: 100px; animation-delay: 0.6s; }
+.search-ring.r3 { width: 140px; height: 140px; animation-delay: 1.2s; }
+
+/* ═══════════════════════════════════════════════════════════
+   Address input — bottom-line style
+═══════════════════════════════════════════════════════════ */
+.field-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px; width: 100%;
+  background: var(--border-input);
+  transition: background 0.2s ease, height 0.15s ease;
+}
+.field-line.focused {
+  background: var(--accent);
+  height: 2.5px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Car class card
+═══════════════════════════════════════════════════════════ */
+.class-card {
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.15s ease,
+    box-shadow   0.15s ease,
+    background   0.15s ease;
+}
+.class-card:active { transform: scale(0.95); }
+.class-card.selected {
+  transform: scale(1.04);
+  border-color: #FFCC00 !important;
+  box-shadow: 0 4px 16px rgba(255,204,0,0.3) !important;
+  background: #FFFAE6 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Dropdown touch feedback
+═══════════════════════════════════════════════════════════ */
+.dropdown-item-press {
+  background: #F8F8F8 !important;
+  transition: background 0.15s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RTL support (Arabic / Farsi)
+═══════════════════════════════════════════════════════════ */
+[dir="rtl"] .panel,
+[dir="rtl"] .field,
+[dir="rtl"] .dropdown {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] label {
+  text-align: right;
+  direction: rtl;
+}
+
+/* ── Hide Leaflet attribution ─────────────────────────── */
+.leaflet-control-attribution {
+  display: none !important;
+}

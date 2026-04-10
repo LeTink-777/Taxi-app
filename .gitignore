@@ -1,0 +1,36 @@
+# Secrets & local config
+.env
+*.env.*
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Security logs
+security.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node / WebApp
+node_modules/
+webapp/dist/
+webapp/.env
+webapp/.env.*
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+.DS_Store
+.claude/
+.claude/
